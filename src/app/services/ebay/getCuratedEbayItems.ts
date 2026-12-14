@@ -31,6 +31,8 @@ export const MOVIE_BLOCKED_KEYWORDS: Record<string, string[]> = {
   "re-animator": ["bride of"],
   "the shining": ["thomas the tank", "shining time"],
   "halloween": ["frankenstein"],
+  "the beyond": ["battle beyond", "from beyond", "beyond the reef", "back of beyond", "beyond and back"],
+  "the changeling": ["jolie", "star trek"],
   // Add more as you encounter noisy titles
 };
 // ─── High-Value Bonus Signals ──────────────────────────────────────────────────

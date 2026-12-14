@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import Offcanvas from "react-bootstrap/Offcanvas";
+import { useEffect, useState } from "react";
 import { GUIDE_SECTION_TITLES } from "@/collectorGuide/config";
 import type { GuideContent } from "@/collectorGuide/pipeline/writer";
 import styles from "./collector-guide-beta.module.css";
@@ -23,27 +22,43 @@ const SECTIONS = (Object.keys(GUIDE_SECTION_TITLES) as (keyof GuideContent)[]).m
 export default function CollectorGuideBetaClient({ content, updatedAt, trackedSince }: CollectorGuideBetaClientProps) {
   const [open, setOpen] = useState(false);
 
+  // Escape closes the panel, like a standard side panel.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <>
-      <button type="button" className={styles.trigger} onClick={() => setOpen((o) => !o)}>
+      <button
+        type="button"
+        className={styles.trigger}
+        aria-expanded={open}
+        aria-controls="collector-guide"
+        onClick={() => setOpen((o) => !o)}
+      >
         Collector&apos;s Guide <span className={styles.badge}>Beta</span>
       </button>
 
-      {/* No backdrop and scroll enabled, so the page stays scrollable while the guide is open. */}
-      <Offcanvas
-        show={open}
-        onHide={() => setOpen(false)}
-        placement="end"
-        backdrop={false}
-        scroll
-        className={styles.panel}
+      {/* Always rendered so the guide text is in the page's HTML for search engines; CSS slides it in
+          and out. No backdrop, so the page stays scrollable while it is open. Inert while closed. */}
+      <aside
+        id="collector-guide"
+        aria-label="Collector's Guide"
+        className={`${styles.panel} ${open ? styles.panelOpen : ""}`}
+        inert={!open}
       >
-        <Offcanvas.Header closeButton closeVariant="white">
-          <Offcanvas.Title className={styles.title}>
+        <div className={styles.header}>
+          <h2 className={styles.title}>
             Collector&apos;s Guide <span className={styles.badge}>Beta</span>
-          </Offcanvas.Title>
-        </Offcanvas.Header>
-        <Offcanvas.Body>
+          </h2>
+          <button type="button" className={styles.close} aria-label="Close" onClick={() => setOpen(false)}>
+            ×
+          </button>
+        </div>
+        <div className={styles.body}>
           <p className={styles.note}>
             AI-written from our current eBay selection and checked automatically against it. Updated{" "}
             {formatDate(updatedAt)}. Prices tracked since {formatDate(trackedSince)}; weekly and monthly trends
@@ -60,8 +75,8 @@ export default function CollectorGuideBetaClient({ content, updatedAt, trackedSi
                 ))}
             </section>
           ))}
-        </Offcanvas.Body>
-      </Offcanvas>
+        </div>
+      </aside>
     </>
   );
 }

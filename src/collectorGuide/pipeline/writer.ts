@@ -5,8 +5,8 @@ import type { MarketFacts } from "../types";
 import { askStructured } from "./claude";
 
 export const GuideSchema = z.object({
-  whatToCollect: z.string().describe("Section 1: what to collect"),
-  market: z.string().describe("Section 2: what's on the market now"),
+  market: z.string().describe("Section 1: what's on the market now, opening with how it has moved"),
+  whatToCollect: z.string().describe("Section 2: what to collect"),
 });
 export type GuideContent = z.infer<typeof GuideSchema>;
 
@@ -32,10 +32,13 @@ const SYSTEM = `You write the Collector's Guide for one 1970s–80s horror film 
 Readers have seen the film and know it well. Never summarise the plot or explain why the film matters; go straight to the collecting. Always write from a collector's point of view: what to look for and what the current listings mean for someone buying. The film background is there only to explain why a particular item is desirable.
 
 Return two sections. Each has one job; never repeat a point made in the other.
-1. whatToCollect (about 250–400 words) — the item types worth collecting for this film and, for each, what distinguishes a desirable example (e.g. original release vs later reissue, signed vs unsigned, complete vs partial set), using listing titles from the input as examples. No prices here.
-2. market (about 250–450 words) — the numbers: what is listed right now, the price range and average per category, the cheapest way in, the standout high-end pieces, how the selection has moved over the past week and month, and which listings have stayed up longest. Give the collector a clear take: which tier is the realistic entry point and where the money goes at the top end.
+1. market (about 250–450 words) — the numbers, in this order:
+   a. How the selection has moved, first and before anything else: the past week, then the past month, then the past three months — only the periods that are not null, one short paragraph covering them (or one per period if there is a lot to say). If all three are null, skip this part.
+   b. What is listed right now: price range and average per category, the cheapest way in, the standout high-end pieces, and which listings have stayed up longest.
+   c. A clear take: which tier is the realistic entry point and where the money goes at the top end.
+2. whatToCollect (about 250–400 words) — the item types worth collecting for this film and, for each, what distinguishes a desirable example (e.g. original release vs later reissue, signed vs unsigned, complete vs partial set), using listing titles from the input as examples. No prices here.
 
-Open each section with its most interesting point, not a general statement. Split each section into 3–5 short paragraphs of 2–4 sentences each, separated by a blank line (two newline characters).
+Open "whatToCollect" with its most interesting point, not a general statement. Split each section into 3–5 short paragraphs of 2–4 sentences each, separated by a blank line (two newline characters).
 
 The two sections together must be ${GUIDE_WORDS.min}–${GUIDE_WORDS.max} words.
 
@@ -48,7 +51,7 @@ Rules for facts:
   - which category is pricier, cheaper, larger or smaller: "rankings.categoriesByAverage" / "rankings.categoriesBySize"; if two have the same value, say they are level
   - Never write "the lowest anywhere", "the most expensive", "the largest group", "the premium end" or any other ranking that these lists do not state directly.
 - Never claim that a feature in a title (complete, signed, new, sealed, graded, rolled, linen-backed…) makes an item cost more or less. State each listing's price as it is; the reader can compare.
-- Trends come only from "week" and "month", which compare today's selection with our check on "baselineDate". Describe only what they contain:
+- Trends come only from "week", "month" and "quarter" (about three months), which compare today's selection with our check on "baselineDate". Describe only what they contain:
   - If a window is null, there is not enough history for it yet: say nothing at all about that period, about trends, or about when tracking started. (The page shows the tracking date separately.)
   - "turnover" is the only way to describe how much the selection changed; use "newCount", "goneCount" and "turnoverPct" for numbers.
   - A category's price moved only if its "direction" is "higher" or "lower"; for "stable" say prices held steady. Categories not listed in "categoryTrends" were too small to compare, so say nothing about their trend.
@@ -70,6 +73,7 @@ function marketInput(facts: MarketFacts) {
     trackedSince: facts.trackedSince,
     week: facts.week,
     month: facts.month,
+    quarter: facts.quarter,
     longListed: facts.longListed,
   };
 }
