@@ -95,5 +95,6 @@ export type MarketFacts = {
   historyDays: number;
   week: WindowFacts | null; // null = not enough history yet
   month: WindowFacts | null;
+  quarter: WindowFacts | null; // about 3 months
   longListed: ListingAge[];
 };

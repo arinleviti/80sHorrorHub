@@ -8,6 +8,10 @@ export const COLLECTOR_GUIDE_SLUGS: string[] = [
   "friday-the-13th",
   "the-shining",
   "re-animator",
+  "the-burning",
+  "the-beyond",
+  "the-changeling",
+  "firestarter",
 ];
 
 // Claude model used for both the writer and the judge.
@@ -22,10 +26,10 @@ export const GUIDE_WORDS = { min: 450, max: 900 };
 // Each section must be split into at least this many paragraphs (blank-line separated).
 export const MIN_PARAGRAPHS_PER_SECTION = 3;
 
-// Section headings as readers see them (used by the page and by the judge, which reads the same text).
+// Section headings as readers see them, in display order (used by the page and by the judge, which reads the same text).
 export const GUIDE_SECTION_TITLES = {
-  whatToCollect: "What to collect",
   market: "On the market now",
+  whatToCollect: "What to collect",
 } as const;
 
 // Only the fact check decides whether a guide is published; the judge's 1–5 scores are logged, not enforced.
@@ -40,6 +44,7 @@ export const FLAGGED_RETRY_RUNS = 3;
 export const TREND_WINDOWS = [
   { key: "week", days: 7, minAgeDays: 6 },
   { key: "month", days: 30, minAgeDays: 25 },
+  { key: "quarter", days: 90, minAgeDays: 80 },
 ] as const;
 
 // A category's average price counts as "higher"/"lower" beyond this change, and only
@@ -55,6 +60,6 @@ export const TURNOVER_LOW_PCT = 20;
 export const LONG_LISTED_DAYS = 14;
 
 // ─── Retention for the guide's own tables (pruned at the end of each run) ────
-export const SNAPSHOT_RETENTION_DAYS = 90; // the newest snapshot per film is always kept
+export const SNAPSHOT_RETENTION_DAYS = 120; // longer than the 3-month window; the newest snapshot per film is always kept
 export const GUIDES_KEPT_PER_FILM = 10; // the latest published guide is always kept on top of these
 export const RUN_LOG_RETENTION_DAYS = 90;

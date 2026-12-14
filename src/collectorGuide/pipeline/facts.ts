@@ -177,6 +177,7 @@ export function computeFacts(history: ListingSet[], current: ListingSet): Market
     historyDays: ageDays(oldest, current.takenAt),
     week: windows[0],
     month: windows[1],
+    quarter: windows[2],
     longListed: longListed(sorted, current),
   };
 }

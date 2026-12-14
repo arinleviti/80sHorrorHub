@@ -55,7 +55,7 @@ function matchesAny(value: number, allowed: number[], tolerance: number): boolea
 function allowedValues(facts: MarketFacts, listings: SnapshotListing[], background: FilmBackground) {
   const backgroundText = Object.values(background).filter(Boolean).join(" ");
 
-  const windows = [facts.week, facts.month].filter((w) => w !== null);
+  const windows = [facts.week, facts.month, facts.quarter].filter((w) => w !== null);
 
   const money = [
     ...listings.map((l) => l.price),
@@ -121,7 +121,7 @@ export function factCheck(
   }
   for (const m of text.matchAll(NEW_COUNT)) {
     if (!allowed.newCounts.includes(parseInt(m[1], 10))) {
-      issues.push(`"${m[0]}" does not match the number of new listings for the past week or month.`);
+      issues.push(`"${m[0]}" does not match the number of new listings for the past week, month or three months.`);
     }
   }
   for (const m of text.matchAll(DAYS)) {
@@ -143,12 +143,12 @@ export function factCheck(
   }
 
   // Market section only: words like "falling" are fine when describing the film itself.
-  const trends = [facts.week, facts.month].flatMap((w) => w?.categoryTrends ?? []);
+  const trends = [facts.week, facts.month, facts.quarter].flatMap((w) => w?.categoryTrends ?? []);
   for (const [words, direction] of [[UP_WORDS, "higher"], [DOWN_WORDS, "lower"]] as const) {
     const hit = trends.some((t) => t.direction === direction) ? null : draft.market.match(words);
     if (hit) {
       issues.push(
-        `"${hit[0]}" describes a price trend, but no category's prices are ${direction} over the past week or month. Rewrite: "${sentenceAt(draft.market, hit.index!)}"`
+        `"${hit[0]}" describes a price trend, but no category's prices are ${direction} over the past week, month or three months. Rewrite: "${sentenceAt(draft.market, hit.index!)}"`
       );
     }
   }

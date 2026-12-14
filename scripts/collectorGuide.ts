@@ -27,6 +27,7 @@ function summary(facts: MarketFacts) {
     `${facts.totalListings} listings, tracked since ${facts.trackedSince}`,
     describeWindow("week", facts.week),
     describeWindow("month", facts.month),
+    describeWindow("3 months", facts.quarter),
     `${facts.longListed.length} long-listed`,
   ].join(" | ");
 }
