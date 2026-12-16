@@ -75,7 +75,7 @@ export const MOVIE_ALTERNATIVE_TITLES: Record<string, string[]> = {
   "deep red": ["profondo rosso"],
   "demons": ["demoni"],
   "city of the living dead": ["paura nella città dei morti viventi", "the gates of hell"],
-  "the beyond": ["e tu vivrai nel terrore", "seven doors of death"],
+  "the beyond": ["e tu vivrai nel terrore", "seven doors of death", "7 doors of death"],
   "the new york ripper": ["lo squartatore di new york"],
   "the black cat": ["gatto nero"],
   "rats: night of terror": ["rats notte di terrore"],
