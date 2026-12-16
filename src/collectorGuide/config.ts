@@ -12,6 +12,11 @@ export const COLLECTOR_GUIDE_SLUGS: string[] = [
   "the-beyond",
   "the-changeling",
   "firestarter",
+  "chopping-mall",
+  "night-of-the-demons",
+  "the-unseen",
+  "saturday-the-14th",
+  "the-video-dead",
 ];
 
 // Claude model used for both the writer and the judge.
@@ -20,11 +25,15 @@ export const GUIDE_MODEL = "claude-haiku-5-5";
 // Rewrite loop: first attempt + up to 2 rewrites, then the guide is flagged for manual review.
 export const MAX_REWRITES = 2;
 
-// Total length of the two sections together.
-export const GUIDE_WORDS = { min: 450, max: 900 };
+// Guide length: total words for the two sections together, and the minimum paragraphs per section.
+// Films with few listings (often obscure ones) get a guide about half as long, so it isn't padded.
+export const GUIDE_LENGTH = { words: { min: 450, max: 900 }, minParagraphs: 3 };
+export const SHORT_GUIDE_MAX_LISTINGS = 9;
+export const SHORT_GUIDE_LENGTH = { words: { min: 200, max: 450 }, minParagraphs: 2 };
 
-// Each section must be split into at least this many paragraphs (blank-line separated).
-export const MIN_PARAGRAPHS_PER_SECTION = 3;
+export function guideLength(totalListings: number) {
+  return totalListings <= SHORT_GUIDE_MAX_LISTINGS ? SHORT_GUIDE_LENGTH : GUIDE_LENGTH;
+}
 
 // Section headings as readers see them, in display order (used by the page and by the judge, which reads the same text).
 export const GUIDE_SECTION_TITLES = {
