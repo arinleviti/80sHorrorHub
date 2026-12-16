@@ -1,6 +1,6 @@
 // Fact check in code (no LLM): every price, percentage, count and trend in the draft
 // must come from the computed facts or the film background the writer was given.
-import { GUIDE_WORDS, MIN_PARAGRAPHS_PER_SECTION } from "../config";
+import { guideLength } from "../config";
 import type { MarketFacts, SnapshotListing } from "../types";
 import type { FilmBackground, GuideContent } from "./writer";
 
@@ -152,16 +152,17 @@ export function factCheck(
       );
     }
   }
+  const length = guideLength(facts.totalListings);
   const words = text.split(/\s+/).filter(Boolean).length;
-  if (words < GUIDE_WORDS.min || words > GUIDE_WORDS.max) {
-    issues.push(`The guide is ${words} words; it must be ${GUIDE_WORDS.min}–${GUIDE_WORDS.max}.`);
+  if (words < length.words.min || words > length.words.max) {
+    issues.push(`The guide is ${words} words; it must be ${length.words.min}–${length.words.max}.`);
   }
 
   for (const [section, body] of Object.entries(draft)) {
     const paragraphs = body.split(/\n\s*\n/).filter((p) => p.trim()).length;
-    if (paragraphs < MIN_PARAGRAPHS_PER_SECTION) {
+    if (paragraphs < length.minParagraphs) {
       issues.push(
-        `The "${section}" section has ${paragraphs} paragraph(s); split it into at least ${MIN_PARAGRAPHS_PER_SECTION}, separated by a blank line.`
+        `The "${section}" section has ${paragraphs} paragraph(s); split it into at least ${length.minParagraphs}, separated by a blank line.`
       );
     }
   }
