@@ -15,13 +15,19 @@ export const MOVIE_REQUIRED_KEYWORDS: Record<string, string[]> = {
   "nightmare": ["scavolini", "continental video", "1981", "baird"],
   "society": ["yuzna"],
   "house": ["steve miner", "new world", "roger cobb", "william katt", "george wendt", "sean cunningham"],
+  // Generic titles: each list includes the film's Italian title so those listings are never filtered out.
+  "opera": ["argento", "nicolodi", "terror at the opera", "marsillach"],
+  "the church": ["soavi", "argento", "1989", "la chiesa"],
+  "stage fright": ["1987", "soavi", "deliria", "aquarius"],
+  "a blade in the dark": ["blade in the dark", "scala nel buio"],
+  "the house by the cemetery": ["cemetery", "cemetary", "fulci", "quella villa"],
   // Add more as you encounter noisy titles
 };
 export const MOVIE_BLOCKED_KEYWORDS: Record<string, string[]> = {
   "the hand": ["popeye", "star wars", "yoda", "transformers", "motu", "masters of the universe", "dukes of hazzard", "lone ranger", "clawful", "diaclone"],
   "nightmare": ["freddy", "krueger", "elm street", "wes craven", "new nightmare"],
   "alligator": ["albino", "alligator people", "great alligator", "koko taylor", "alligator records", "barbara bach", "matt dillon", "beverly garland", "ghostbusters", "flintstones", "transformers", "skullcruncher", "outdoor trail", "winston"],
-  "demons": ["road runner", "ford", "rc airplane", "balsa", "palmer", "hellraiser", "pinhead", "car kit", "airplane"],
+  "demons": ["road runner", "ford", "rc airplane", "balsa", "palmer", "hellraiser", "pinhead", "car kit", "airplane", "demoni 2"], // "demoni 2": guard for the "demoni" alternative title
   "pieces": ["missing pieces", "star wars", "kenner", "castle grayskull", "masters of the universe", "firefox", "eastwood", "hellraiser", "pinhead"],
   "inferno": ["transformers", "hasbro", "g1", "autobot", "firetruck", "takara", "towering inferno", "steve mcqueen", "ray liotta", "james remar"],
   "mother's day": ["mother's boys", "jamie lee curtis", "soviet", "socialism", "propaganda", "family circus", "bill keane", "plate set", "stancraft", "jan hagara"],
@@ -37,7 +43,46 @@ export const MOVIE_BLOCKED_KEYWORDS: Record<string, string[]> = {
   "night of the demons": ["night of the demon ", "dana andrews", "demonstone"],
   "saturday the 14th": ["sunday morning", "strikes back"],
   "the video dead": ["back from the dead", "anjelica huston", "quick and the dead", "dead or alive", "grateful dead"],
+  "the house by the cemetery": ["northville"],
+  "cannibal ferox": ["holocaust", "deodato"],
+  "demons 2": ["night of the demons"],
+  "nightmare city": ["new jack city"],
+  // Guard for an alternative title: "creepers" would also match Jeepers Creepers.
+  "phenomena": ["jeepers"],
   // Add more as you encounter noisy titles
+};
+
+// ─── Alternative Titles ────────────────────────────────────────────────────────
+//
+// Other titles a film is sold under on eBay (original Italian title, US/UK release
+// titles). Films listed here get a few extra searches per alternative title, and an
+// item counts as relevant if it matches the main title OR any of these. Films not
+// listed here are searched and scored exactly as before.
+//
+// Keys are lowercase movie titles exactly as stored in your DB.
+//
+export const MOVIE_ALTERNATIVE_TITLES: Record<string, string[]> = {
+  "the house by the cemetery": ["quella villa accanto al cimitero"],
+  "zombie flesh eaters": ["zombi 2", "zombie"],
+  "opera": ["terror at the opera"],
+  "demons 2": ["demoni 2"],
+  "stage fright": ["deliria", "aquarius"],
+  "a blade in the dark": ["la casa con la scala nel buio"],
+  "cannibal ferox": ["make them die slowly"],
+  "the church": ["la chiesa"],
+  "macabre": ["macabro"],
+  "nightmare city": ["incubo sulla città contaminata", "city of the walking dead"],
+  "deep red": ["profondo rosso"],
+  "demons": ["demoni"],
+  "city of the living dead": ["paura nella città dei morti viventi", "the gates of hell"],
+  "the beyond": ["e tu vivrai nel terrore", "seven doors of death"],
+  "the new york ripper": ["lo squartatore di new york"],
+  "the black cat": ["gatto nero"],
+  "rats: night of terror": ["rats notte di terrore"],
+  "tenebre": ["tenebrae", "unsane"],
+  "phenomena": ["creepers"],
+  "pieces": ["mil gritos tiene la noche"],
+  "cemetery of terror": ["cementerio del terror"],
 };
 // ─── High-Value Bonus Signals ──────────────────────────────────────────────────
 //
@@ -80,6 +125,17 @@ export function buildEbayQueries(movieTitle: string, year: string): string[] {
     `${movieTitle} screamin model kit`,
     `${movieTitle} ${year} fangoria`,
   ];
+}
+
+// Extra searches for MOVIE_ALTERNATIVE_TITLES. Returns [] for films without alternative titles.
+export function buildAlternativeTitleQueries(movieTitle: string, year: string): string[] {
+  const alternatives = MOVIE_ALTERNATIVE_TITLES[movieTitle.toLowerCase()] ?? [];
+  return alternatives.flatMap(alt => [
+    `${alt} ${year} poster original movie`,
+    `${alt} ${year} VHS original first release`,
+    `${alt} ${year} lobby card`,
+    `${alt} ${year} fotobusta`,
+  ]);
 }
 // ─── Type Detection ────────────────────────────────────────────────────────────
 
@@ -373,6 +429,15 @@ function getTitleRelevanceScore(itemTitle: string, movieTitle: string): number {
   return -15;  // title essentially absent → disqualifying
 }
 
+/**
+ * Title relevance against the main title and any MOVIE_ALTERNATIVE_TITLES, keeping the best.
+ * For films without alternative titles this is exactly getTitleRelevanceScore(itemTitle, movieTitle).
+ */
+function getBestTitleRelevanceScore(itemTitle: string, movieTitle: string): number {
+  const alternatives = MOVIE_ALTERNATIVE_TITLES[movieTitle.toLowerCase()] ?? [];
+  return Math.max(...[movieTitle, ...alternatives].map(t => getTitleRelevanceScore(itemTitle, t)));
+}
+
 // ─── Main Scorer ───────────────────────────────────────────────────────────────
 
 function scoreItem(item: EbayItemSummary, movieTitle: string, movieYear: string): number {
@@ -405,7 +470,7 @@ function scoreItem(item: EbayItemSummary, movieTitle: string, movieYear: string)
   // Context-aware scoring
   score += getYearScore(title, movieYear);
   score += getSequelScore(title, movieTitle);
-  score += getTitleRelevanceScore(title, movieTitle);
+  score += getBestTitleRelevanceScore(title, movieTitle);
 
   return score;
 }
@@ -540,7 +605,7 @@ export async function getCuratedEbayItems(
   }
 
   // 2️⃣ Fetch fresh data
-  const queries = buildEbayQueries(movieTitle, year);
+  const queries = [...buildEbayQueries(movieTitle, year), ...buildAlternativeTitleQueries(movieTitle, year)];
   const accessToken = await getEbayAccessToken();
 
   if (!accessToken) {
