@@ -282,6 +282,17 @@ export const rawSlugToIdMap: Record<string, number> = {
 "dream-demon": 49343, // 1988
 "monkey-shines": 29787, // 1988
 "silent-night-deadly-night-iii-better-watch-out": 42709, // 1989
+// Italian horror, TMDB ids looked up via the TMDB API (Dec 2026)
+"the-house-by-the-cemetery": 28794, // 1981, Fulci
+"zombie-flesh-eaters": 7219, // 1979, Fulci (Zombi 2)
+"opera": 20115, // 1987, Argento
+"demons-2": 40342, // 1986, Lamberto Bava
+"stage-fright": 20465, // 1987, Soavi (Deliria)
+"a-blade-in-the-dark": 39991, // 1983, Lamberto Bava
+"cannibal-ferox": 8691, // 1981, Lenzi
+"the-church": 40364, // 1989, Soavi
+"macabre": 67737, // 1980, Lamberto Bava
+"nightmare-city": 28319, // 1980, Lenzi
 };
 // Precompute normalized map
 export const slugToIdMap: Record<string, number> = {};
