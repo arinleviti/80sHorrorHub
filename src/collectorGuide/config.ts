@@ -13,6 +13,10 @@ export const COLLECTOR_GUIDE_SLUGS: string[] = [
   "the-changeling",
   "firestarter",
   "chopping-mall",
+  "night-of-the-demons",
+  "the-unseen",
+  "saturday-the-14th",
+  "the-video-dead",
 ];
 
 // Claude model used for both the writer and the judge.

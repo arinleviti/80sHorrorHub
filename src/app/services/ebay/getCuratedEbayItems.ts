@@ -33,6 +33,10 @@ export const MOVIE_BLOCKED_KEYWORDS: Record<string, string[]> = {
   "halloween": ["frankenstein"],
   "the beyond": ["battle beyond", "from beyond", "beyond the reef", "back of beyond", "beyond and back"],
   "the changeling": ["jolie", "star trek"],
+  // Trailing space on purpose: "night of the demon" alone also matches "night of the demons".
+  "night of the demons": ["night of the demon ", "dana andrews", "demonstone"],
+  "saturday the 14th": ["sunday morning", "strikes back"],
+  "the video dead": ["back from the dead", "anjelica huston", "quick and the dead", "dead or alive", "grateful dead"],
   // Add more as you encounter noisy titles
 };
 // ─── High-Value Bonus Signals ──────────────────────────────────────────────────
