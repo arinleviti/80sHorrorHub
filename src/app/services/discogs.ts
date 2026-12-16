@@ -1,4 +1,5 @@
 import { prisma } from "@/app/services/prisma";
+import { MOVIE_ALTERNATIVE_TITLES } from "@/app/services/ebay/getCuratedEbayItems";
 
 const ONE_DAY_MS    = 1000 * 60 * 60 * 24;
 const TEN_MINUTES_MS = 1000 * 60 * 10;
@@ -64,6 +65,31 @@ function buildDiscogsQueries(title: string, year: string, artists: string[]): st
   return [...new Set(queries)];
 }
 
+// Alternative titles too generic for Discogs ("zombie" matches every zombie record, "aquarius" Sign of Aquarius).
+const DISCOGS_SKIPPED_ALTERNATIVE_TITLES = new Set(["zombie", "aquarius"]);
+
+function getDiscogsAlternativeTitles(title: string): string[] {
+  const alternatives = MOVIE_ALTERNATIVE_TITLES[title.toLowerCase()] ?? [];
+  return alternatives.filter(alt => !DISCOGS_SKIPPED_ALTERNATIVE_TITLES.has(alt));
+}
+
+// Extra searches for films in MOVIE_ALTERNATIVE_TITLES (shared with the eBay curation).
+// Returns [] for films without alternative titles, so their searches are unchanged.
+function buildAlternativeTitleDiscogsQueries(title: string, year: string): string[] {
+  return getDiscogsAlternativeTitles(title).flatMap(alt => [`${alt} ${year} soundtrack`, `${alt} soundtrack`]);
+}
+
+// The existing check on the main title; if it fails, a release can still qualify through an
+// alternative title, but only when the full alternative title appears in it AND it passes the same check.
+// For films without alternative titles this is exactly isRelevantDiscogs(item, title, artists).
+function isRelevantForAnyTitle(item: RawResult, title: string, artists: string[]): boolean {
+  if (isRelevantDiscogs(item, title, artists)) return true;
+  const titleLower = item.title.toLowerCase();
+  return getDiscogsAlternativeTitles(title).some(alt =>
+    titleLower.includes(alt) && isRelevantDiscogs(item, alt, artists)
+  );
+}
+
 /* ================= MAIN FUNCTION ================= */
 
 export async function fetchVynils(
@@ -79,7 +105,7 @@ export async function fetchVynils(
   console.log(`🔍 Discogs cache miss for "${title} (${year})" → calling API`);
 
   try {
-    const queries  = buildDiscogsQueries(title, year, musicPeople);
+    const queries  = [...buildDiscogsQueries(title, year, musicPeople), ...buildAlternativeTitleDiscogsQueries(title, year)];
     const responses = await fetchAllQueries(queries);
     const merged   = responses.flatMap(r => r.results);
     const unique   = dedupeByTitleYearFormat(merged);
@@ -90,7 +116,7 @@ export async function fetchVynils(
         score: scoreDiscogs(item, Number(year), musicPeople),
       }))
       .filter(({ item, score }) =>
-        score > 2 && isRelevantDiscogs(item, title, musicPeople)
+        score > 2 && isRelevantForAnyTitle(item, title, musicPeople)
       )
       .sort((a, b) => b.score - a.score);
 

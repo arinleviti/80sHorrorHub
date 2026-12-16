@@ -18,7 +18,8 @@ import BackToTop from "./components/BackToTop/back-to-top";
 import { Suspense } from "react";
 import YouTubeSection from "../videoList/youtube-section";
 import EbaySection from "./components/ebaySearchResponse/ebay-section";
-import SpotifySection from "./components/spotifyPlaylist/spotify-section";
+// Spotify disabled: subscription ended, so the section never rendered. Uncomment to restore.
+// import SpotifySection from "./components/spotifyPlaylist/spotify-section";
 import DiscogsSection from "./components/discogs/discogs-section";
 import HFSection from "./components/HFSuggestionList/hf-section";
 import StreamingSection from "./components/streaming-avail/streaming-section";
@@ -95,9 +96,11 @@ export default async function MovieInfo({ movie, config, credits }: MovieInfoPro
 
             {/* RIGHT CONTENT (SPOTIFY) */}
             <Col xs={12} md={3} lg={3} className="d-flex justify-content-center align-items-start">
+              {/* Spotify disabled (see import above). Uncomment to restore.
               <Suspense fallback={<LoadingBlock height={380} />}>
                 <SpotifySection movie={movie} credits={credits} />
               </Suspense>
+              */}
             </Col>
           </Row>
         </Container>
