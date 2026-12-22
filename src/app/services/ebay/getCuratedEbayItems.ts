@@ -43,10 +43,13 @@ export const MOVIE_BLOCKED_KEYWORDS: Record<string, string[]> = {
   "night of the demons": ["night of the demon ", "dana andrews", "demonstone"],
   "saturday the 14th": ["sunday morning", "strikes back"],
   "the video dead": ["back from the dead", "anjelica huston", "quick and the dead", "dead or alive", "grateful dead"],
-  "the house by the cemetery": ["northville"],
+  "the house by the cemetery": ["northville", "cemetery club", "everson"],
   "cannibal ferox": ["holocaust", "deodato"],
-  "demons 2": ["night of the demons"],
-  "nightmare city": ["new jack city"],
+  "demons 2": ["night of the demons", "fuoco"],
+  "nightmare city": ["new jack city", "karloff", "scavolini"],
+  // Other zombie films that the "zombie" alternative title would otherwise let in.
+  "zombie flesh eaters": ["romero", "dawn of the dead", "white zombie", "walked with", "zombie lake", "holocaust", "lugosi"],
+  "zombie nightmare": ["walked with", "white zombie", "lugosi", "fulci", "zombie lake", "zombie high", "teenage zombie", "rob zombie", "island massacre"],
   // Guard for an alternative title: "creepers" would also match Jeepers Creepers.
   "phenomena": ["jeepers"],
   // Add more as you encounter noisy titles
