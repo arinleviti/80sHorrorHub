@@ -1,5 +1,6 @@
 'use client';
 import { FC } from 'react';
+import Link from "next/link";
 import { Container, Row, Col } from 'react-bootstrap';
 import styles from './footer.module.css';
 import { FaInstagram } from 'react-icons/fa';
@@ -17,6 +18,8 @@ const Footer: FC = () => {
               Bringing you the best of retro horror, curated memorabilia, and fan insights.
             </p>
         <p className={styles.textContent}>
+              <Link href="/movies" className={styles.link}>All Films</Link>
+              {' · '}
               <a href="/AboutPage" className={styles.link}>About</a>
               {' · '}
               <a href="/privacy" className={styles.link}>Privacy Policy</a>

@@ -15,6 +15,12 @@ export default function sitemap() {
       changeFrequency: 'daily' as const,
       priority: 1.0,
     },
+    {
+      url: 'https://retrohorrorhub.com/movies',
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
     ...moviePages,
   ];
 }

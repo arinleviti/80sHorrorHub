@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import styles from './movies.module.css';
 import MovieInfo from './components/movieInfo/movie-info';
+import RelatedFilms from './components/relatedFilms/related-films';
 import CollectorGuideBeta from './components/collectorGuideBeta/collector-guide-beta';
 import { slugToIdMap } from '@/app/services/movies';
 
@@ -53,7 +55,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
   const { slug } = await params; // 👈 must await
   const movieId = slugToIdMap[slug];
   if (!movieId) {
-    return <p>Movie not found</p>;
+    notFound(); // a real 404, so Google drops addresses that aren't films on the site
   }
 
   try {
@@ -90,6 +92,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
         />
 
         <MovieInfo movie={movie} config={config} credits={credits} />
+        <RelatedFilms tmdbId={movieId} />
         <CollectorGuideBeta slug={slug} />
       </>
     );
