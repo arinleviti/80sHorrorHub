@@ -21,6 +21,30 @@ export const MOVIE_REQUIRED_KEYWORDS: Record<string, string[]> = {
   "stage fright": ["1987", "soavi", "deliria", "aquarius"],
   "a blade in the dark": ["blade in the dark", "scala nel buio"],
   "the house by the cemetery": ["cemetery", "cemetary", "fulci", "quella villa"],
+  // Obscure films: mostly the film's own title or another title it is sold under, so that
+  // listings matching only part of the title are dropped.
+  "martin": ["romero", "amplas", "wampyr", "vampire", "horror", "1977", "martin (vhs", "martin vhs", "martin (1978", "martin 1978", "martin beta", "martin laserdisc"],
+  "cemetery of terror": ["cemetery of terror", "cementerio del terror", "cementario del terror"],
+  "the seventh curse": ["seventh curse", "7th curse", "衛斯理"],
+  "dream demon": ["dream demon"],
+  "the last horror film": ["last horror film", "spinell"],
+  "blood diner": ["blood diner"],
+  "slaughter high": ["slaughter high"],
+  "rock 'n' roll nightmare": ["roll nightmare"],
+  "christmas evil": ["christmas evil", "you better watch out", "terror in toyland"],
+  "devil fetus": ["devil fetus", "魔胎"],
+  "guinea pig: devil's experiment": ["devil's experiment", "devil’s experiment", "devils experiment"],
+  "butcher, baker, nightmare maker": ["nightmare maker", "night warning"],
+  "mystics in bali": ["mystics in bali"],
+  "don't panic": ["don't panic", "don’t panic", "dont panic"],
+  "the video dead": ["video dead"],
+  "bloody birthday": ["bloody birthday", "farrow"],
+  "night of the zombies": ["night of the zombies"],
+  "night shadows": ["night shadow", "mutant"],
+  "the children": ["the children", "children, the"],
+  "next of kin": ["next of kin"],
+  "city of the living dead": ["city of the living dead", "gates of hell", "morti viventi", "fulci", "frayeurs"],
+  "the black cat": ["black cat", "gatto nero"],
   // Add more as you encounter noisy titles
 };
 export const MOVIE_BLOCKED_KEYWORDS: Record<string, string[]> = {
@@ -49,9 +73,22 @@ export const MOVIE_BLOCKED_KEYWORDS: Record<string, string[]> = {
   "nightmare city": ["new jack city", "karloff", "scavolini"],
   // Other zombie films that the "zombie" alternative title would otherwise let in.
   "zombie flesh eaters": ["romero", "dawn of the dead", "white zombie", "walked with", "zombie lake", "holocaust", "lugosi"],
-  "zombie nightmare": ["walked with", "white zombie", "lugosi", "fulci", "zombie lake", "zombie high", "teenage zombie", "rob zombie", "island massacre"],
+  "zombie nightmare": ["walked with", "white zombie", "lugosi", "fulci", "zombie lake", "zombie high", "teenage zombie", "rob zombie", "island massacre", "craven"],
   // Guard for an alternative title: "creepers" would also match Jeepers Creepers.
   "phenomena": ["jeepers"],
+  // Obscure films: other films, people and brands that share a word with the title.
+  "city of the living dead": ["night of the living dead", "return of the living dead"],
+  "next of kin": ["swayze", "neeson", "1989", "1942"],
+  "the children": ["children's", "children’s", "trebek", "what becomes", "railway", "save the children", "where are the children", "forgotten children"],
+  "madman": ["i, madman", "i madman", "weaver", "hardcover"],
+  "the black cat": ["karloff", "lugosi", "black cat press", "first edition", "1934"],
+  "trick or treat": ["trick or treats", "trick r treat", "trick 'r treat", "trick ’r treat"],
+  "lady in white": ["woman in white", "little women", "single white"],
+  "vamp": ["teen vamp", "gi joe", "g.i. joe", "vamp-pa"],
+  "the gate": ["heaven's gate", "heaven’s gate", "heavens gate", "golden gate", "hollow gate"],
+  "rats: night of terror": ["terror by night", "in the swamp", "in the aisles", "burial of the rats", "unknown origin"],
+  "night shadows": ["firestarter", "belushi"],
+  "martin": ["steve martin", "dean martin", "strother martin", "mary martin", "moon martin", "george martin", "aston martin", "scorsese"],
   // Add more as you encounter noisy titles
 };
 
@@ -86,6 +123,10 @@ export const MOVIE_ALTERNATIVE_TITLES: Record<string, string[]> = {
   "phenomena": ["creepers"],
   "pieces": ["mil gritos tiene la noche"],
   "cemetery of terror": ["cementerio del terror"],
+  "night shadows": ["mutant"],
+  "christmas evil": ["you better watch out", "terror in toyland"],
+  "butcher, baker, nightmare maker": ["night warning", "nightmare maker"],
+  "the last horror film": ["fanatic"],
 };
 // ─── High-Value Bonus Signals ──────────────────────────────────────────────────
 //

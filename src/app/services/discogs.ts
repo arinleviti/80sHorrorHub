@@ -66,7 +66,11 @@ function buildDiscogsQueries(title: string, year: string, artists: string[]): st
 }
 
 // Alternative titles too generic for Discogs ("zombie" matches every zombie record, "aquarius" Sign of Aquarius).
-const DISCOGS_SKIPPED_ALTERNATIVE_TITLES = new Set(["zombie", "aquarius"]);
+// The rest are for eBay only ("mutant" would bring in Teenage Mutant Ninja Turtles soundtracks).
+const DISCOGS_SKIPPED_ALTERNATIVE_TITLES = new Set([
+  "zombie", "aquarius",
+  "mutant", "fanatic", "you better watch out", "terror in toyland", "night warning", "nightmare maker",
+]);
 
 function getDiscogsAlternativeTitles(title: string): string[] {
   const alternatives = MOVIE_ALTERNATIVE_TITLES[title.toLowerCase()] ?? [];
