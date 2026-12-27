@@ -21,6 +21,12 @@ export default function sitemap() {
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
+    {
+      url: 'https://retrohorrorhub.com/guides/original-horror-collectibles',
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
     ...moviePages,
   ];
 }

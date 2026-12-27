@@ -20,6 +20,8 @@ const Footer: FC = () => {
         <p className={styles.textContent}>
               <Link href="/movies" className={styles.link}>All Films</Link>
               {' · '}
+              <Link href="/guides/original-horror-collectibles" className={styles.link}>How to Spot an Original</Link>
+              {' · '}
               <a href="/AboutPage" className={styles.link}>About</a>
               {' · '}
               <a href="/privacy" className={styles.link}>Privacy Policy</a>

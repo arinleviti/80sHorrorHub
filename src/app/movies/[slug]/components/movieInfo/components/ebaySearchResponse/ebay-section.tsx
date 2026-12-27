@@ -7,11 +7,12 @@ interface EbaySectionProps {
 }
 
 export default async function EbaySection({ movie }: EbaySectionProps) {
+  const year = movie.release_date?.slice(0, 4) || "";
   const items = await getCuratedEbayItems(
     movie.id,
     movie.title,
-    movie.release_date?.slice(0, 4) || ""
+    year
   );
 
-  return <EbayItemsList ebayItems={items} />;
+  return <EbayItemsList ebayItems={items} filmName={year ? `${movie.title} (${year})` : movie.title} />;
 }

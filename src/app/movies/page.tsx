@@ -9,7 +9,7 @@ export const revalidate = 3600;
 
 const title = "All Retro Horror Films by Decade – VHS, Posters & Collectibles | Retro Horror Hub";
 const description =
-  "Browse every film on Retro Horror Hub, from Italian zombie films to American slashers. Each page has original posters, VHS, laserdiscs, lobby cards and soundtracks for sale.";
+  "Browse every film on Retro Horror Hub, from Italian zombie films to American slashers. Each page has posters, VHS and other collectibles, picked from live eBay listings.";
 
 export const metadata: Metadata = {
   title,
@@ -34,8 +34,8 @@ export default async function BrowsePage() {
     <Container as="main" className="my-4">
       <h1>All Films</h1>
       <p className={styles.intro}>
-        {films.length} retro horror films, each with its own page of original posters, VHS, laserdiscs, lobby
-        cards and soundtracks currently for sale.
+        {films.length} retro horror films, each with its own page of posters, VHS and other collectibles
+        picked from live eBay listings.
       </p>
       <nav className={styles.decadeNav} aria-label="Decades">
         {[...decades].map(([decade, list]) => (

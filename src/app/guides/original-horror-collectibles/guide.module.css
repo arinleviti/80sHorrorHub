@@ -1,0 +1,52 @@
+.guide {
+  max-width: 800px;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  line-height: 1.7;
+}
+
+.guide p,
+.guide li {
+  text-align: left;
+}
+
+.guide li {
+  margin-bottom: 0.5rem;
+}
+
+.guide h2 {
+  margin-top: 2.5rem;
+}
+
+.guide h3 {
+  margin-top: 1.5rem;
+}
+
+.guide a {
+  color: var(--color-secondary);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--color-secondary);
+}

@@ -21,9 +21,10 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
 
   const movie = await getMovie(movieId);
   console.log("generateMetadata movie:", movie.title, movie.poster_path);
-  const description = `Live listings: rare VHS, vinyl, posters & collectibles for ${movie.title}, available now. ${movie.overview}`;
+  const filmName = `${movie.title} (${movie.release_date?.slice(0, 4)})`;
+  const description = `Shop ${filmName} VHS tapes, posters and memorabilia, picked from live eBay listings. Plus collector notes, cast and videos.`;
   return {
-    title: `${movie.title} (${movie.release_date?.slice(0, 4)}) – Top Collectibles for Sale Now | Retro Horror Hub`,
+    title: `${filmName} VHS, Posters & Collectibles for Sale`,
     description,
     alternates: {
       canonical: `https://retrohorrorhub.com/movies/${slug}`,
