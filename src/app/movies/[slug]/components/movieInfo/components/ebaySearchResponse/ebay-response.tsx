@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Card from "react-bootstrap/Card";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
@@ -10,7 +11,13 @@ import styles from "./ebay-response.module.css";
 
 interface EbayItemsListProps {
   ebayItems: EbayItemSummary[];
+  filmName: string; // e.g. "The Burning (1981)"
 }
+
+// Text shown on the page only; the categories themselves stay as they are
+const CATEGORY_LABELS: Partial<Record<DisplayCategory, string>> = {
+  "Physical Media": "VHS & Physical Media",
+};
 
 function groupByCategory(items: EbayItemSummary[]): Map<DisplayCategory, EbayItemSummary[]> {
   const map = new Map<DisplayCategory, EbayItemSummary[]>();
@@ -22,7 +29,7 @@ function groupByCategory(items: EbayItemSummary[]): Map<DisplayCategory, EbayIte
   return map;
 }
 
-const EbayItemsList: React.FC<EbayItemsListProps> = ({ ebayItems }) => {
+const EbayItemsList: React.FC<EbayItemsListProps> = ({ ebayItems, filmName }) => {
   if (!ebayItems || ebayItems.length === 0) {
     return <p className="text-muted-custom">No eBay items available.</p>;
   }
@@ -38,11 +45,15 @@ const EbayItemsList: React.FC<EbayItemsListProps> = ({ ebayItems }) => {
 
   return (
     <Card className="contributioncard">
-      <Card.Header className="heading-secondary">Collector&apos;s pick from eBay</Card.Header>
+      <Card.Header as="h2" className="heading-secondary">{filmName} VHS, Posters &amp; Memorabilia on eBay</Card.Header>
       <Card.Body>
+        <p className={styles.note}>
+          Picked automatically from eBay. Reprints can slip through, so check before you buy.{" "}
+          <Link href="/guides/original-horror-collectibles">How to spot an original →</Link>
+        </p>
         {visibleCategories.map((cat) => (
           <div key={cat} className={styles.categoryRow}>
-            <h3 className={styles.categoryTitle}>{cat}</h3>
+            <h3 className={styles.categoryTitle}>{CATEGORY_LABELS[cat] ?? cat}</h3>
             <Row xs={3} sm={4} md={6} lg={7} className="g-3">
               {grouped.get(cat)!.map((item) => (
                 <Col key={item.itemAffiliateWebUrl}>

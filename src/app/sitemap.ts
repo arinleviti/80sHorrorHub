@@ -15,6 +15,18 @@ export default function sitemap() {
       changeFrequency: 'daily' as const,
       priority: 1.0,
     },
+    {
+      url: 'https://retrohorrorhub.com/movies',
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
+      url: 'https://retrohorrorhub.com/guides/original-horror-collectibles',
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
     ...moviePages,
   ];
 }

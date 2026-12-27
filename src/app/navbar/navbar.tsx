@@ -218,6 +218,9 @@ const NavbarRHH = () => {
           {/* Nav links */}
           <Navbar.Collapse id="basic-navbar-nav" className={styles.collapse}>
             <Nav className={styles.navLinksContainer}>
+              <Link href="/movies" className={styles.navLink} style={{ whiteSpace: "nowrap" }}>
+                ALL FILMS
+              </Link>
               <span
                 className={styles.navLink}
                 onClick={() => setShowAboutModal(true)}
