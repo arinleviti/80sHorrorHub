@@ -33,9 +33,6 @@ export function guideLength(totalListings: number) {
   return totalListings <= SHORT_GUIDE_MAX_LISTINGS ? SHORT_GUIDE_LENGTH : GUIDE_LENGTH;
 }
 
-// The fixed section shown above the AI ones.
-export const VHS_SECTION_TITLE = "On VHS";
-
 // AI section headings as readers see them, in display order (used by the page and by the judge, which reads the same text).
 export const GUIDE_SECTION_TITLES = {
   market: "On the market now",

@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import styles from './movies.module.css';
 import MovieInfo from './components/movieInfo/movie-info';
 import RelatedFilms from './components/relatedFilms/related-films';
-import CollectorGuideBeta from './components/collectorGuideBeta/collector-guide-beta';
 import { slugToIdMap } from '@/app/services/movies';
 
 import { getMovie, getConfiguration } from '@/app/services/tmdb';
@@ -92,9 +91,8 @@ export default async function MoviePage({ params }: MoviePageProps) {
           }}
         />
 
-        <MovieInfo movie={movie} config={config} credits={credits} />
+        <MovieInfo slug={slug} movie={movie} config={config} credits={credits} />
         <RelatedFilms tmdbId={movieId} />
-        <CollectorGuideBeta slug={slug} />
       </>
     );
   } catch (err) {
