@@ -6,6 +6,7 @@ import CastList from "./components/castList/cast-list";
 import CrewList from "./components/crewList/crew-list";
 /* import { fetchAIDescription } from "@/app/services/AiGeneratedMainContent";
 import AiContent from "./components/AIContent/ai-content"; */
+import CollectorGuideBeta from "../collectorGuideBeta/collector-guide-beta";
 import AICollectorContent from "./components/AICollectorsContent/AICollectorsContent";
 import ContributionForm from "./components/contribution/contributionForm";
 import { getMovieContributions } from "@/app/services/contributions";
@@ -28,6 +29,7 @@ import { extractMusicPeople } from "@/utils/extractMusicPpl";
 import { fetchCollectorDescription } from "@/app/services/collectorContentService";
 
 interface MovieInfoProps {
+  slug: string;
   movie: Movie;
   config: TMDBImageConfig;
   credits: {
@@ -40,7 +42,7 @@ type ContributionWithUser = Prisma.ContributionGetPayload<{
   include: { user: true; votes: true };
 }>;
 
-export default async function MovieInfo({ movie, config, credits }: MovieInfoProps) {
+export default async function MovieInfo({ slug, movie, config, credits }: MovieInfoProps) {
   const posterUrl = movie.imagekitPosterPath
     ? movie.imagekitPosterPath
     : movie.poster_path
@@ -121,6 +123,9 @@ export default async function MovieInfo({ movie, config, credits }: MovieInfoPro
       <Row className="mb-5">
         <Col><ContributionList grouped={grouped} /></Col>
       </Row>
+
+      {/* 📼 VHS notes & Collector's Guide (only films that have one). Not in Suspense, so the text is in the main HTML. */}
+      <CollectorGuideBeta slug={slug} filmTitle={movie.title} />
 
       {/* 🛒 eBay Collector's Picks */}
       <Row className="mb-5">
