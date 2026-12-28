@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GUIDE_SECTION_TITLES } from "@/collectorGuide/config";
+import { GUIDE_SECTION_TITLES, VHS_SECTION_TITLE } from "@/collectorGuide/config";
 import type { GuideContent } from "@/collectorGuide/pipeline/writer";
 import styles from "./collector-guide-beta.module.css";
 
 interface CollectorGuideBetaClientProps {
-  content: GuideContent;
-  updatedAt: string; // ISO date of the published guide
-  trackedSince: string; // ISO date of the film's first eBay snapshot
+  vhsNotes: string[]; // fixed text, one item per paragraph
+  // The AI-written part; missing until the film's first guide is published.
+  guide?: {
+    content: GuideContent;
+    updatedAt: string; // ISO date of the published guide
+    trackedSince: string; // ISO date of the film's first eBay snapshot
+  };
 }
 
 const formatDate = (iso: string) =>
@@ -19,7 +23,7 @@ const SECTIONS = (Object.keys(GUIDE_SECTION_TITLES) as (keyof GuideContent)[]).m
   title: GUIDE_SECTION_TITLES[key],
 }));
 
-export default function CollectorGuideBetaClient({ content, updatedAt, trackedSince }: CollectorGuideBetaClientProps) {
+export default function CollectorGuideBetaClient({ vhsNotes, guide }: CollectorGuideBetaClientProps) {
   const [open, setOpen] = useState(false);
 
   // Escape closes the panel, like a standard side panel.
@@ -59,22 +63,34 @@ export default function CollectorGuideBetaClient({ content, updatedAt, trackedSi
           </button>
         </div>
         <div className={styles.body}>
-          <p className={styles.note}>
-            AI-written from our current eBay selection and checked automatically against it. Updated{" "}
-            {formatDate(updatedAt)}. Prices tracked since {formatDate(trackedSince)}; weekly and monthly trends
-            appear as history builds up.
-          </p>
-          {SECTIONS.map(({ key, title }) => (
-            <section key={key} className={styles.section}>
-              <h2 className={styles.sectionTitle}>{title}</h2>
-              {content[key]
-                .split(/\n{2,}/)
-                .filter((p) => p.trim())
-                .map((paragraph, i) => (
-                  <p key={i} className={styles.paragraph}>{paragraph}</p>
-                ))}
+          {vhsNotes.length > 0 && (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>{VHS_SECTION_TITLE}</h2>
+              {vhsNotes.map((paragraph, i) => (
+                <p key={i} className={styles.paragraph}>{paragraph}</p>
+              ))}
             </section>
-          ))}
+          )}
+          {guide && (
+            <>
+              <p className={styles.note}>
+                The sections below are AI-written from our current eBay selection and checked automatically
+                against it. Updated {formatDate(guide.updatedAt)}. Prices tracked since{" "}
+                {formatDate(guide.trackedSince)}; weekly and monthly trends appear as history builds up.
+              </p>
+              {SECTIONS.map(({ key, title }) => (
+                <section key={key} className={styles.section}>
+                  <h2 className={styles.sectionTitle}>{title}</h2>
+                  {guide.content[key]
+                    .split(/\n{2,}/)
+                    .filter((p) => p.trim())
+                    .map((paragraph, i) => (
+                      <p key={i} className={styles.paragraph}>{paragraph}</p>
+                    ))}
+                </section>
+              ))}
+            </>
+          )}
         </div>
       </aside>
     </>
