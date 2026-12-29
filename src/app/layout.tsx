@@ -134,7 +134,7 @@ export default function RootLayout({
                 ],
                 text: {
                   banner: {
-                    description: "<p>We use cookies to enhance your experience and analyze traffic. <a href='/cookie-policy' target='_blank'>Cookie Policy</a></p>",
+                    description: "<p>We use cookies to enhance your experience and analyze traffic. <a href='/privacy' target='_blank'>Cookie Policy</a></p>",
                     acceptAllButtonText: "Accept all",
                     rejectNonEssentialButtonText: "Reject non-essential",
                     preferencesButtonText: "Preferences"
