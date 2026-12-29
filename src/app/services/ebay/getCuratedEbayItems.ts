@@ -181,6 +181,19 @@ export function buildAlternativeTitleQueries(movieTitle: string, year: string): 
     `${alt} ${year} fotobusta`,
   ]);
 }
+// ─── Extra Search for Thin Pages ───────────────────────────────────────────────
+//
+// eBay only returns listings that match every word of a search, so for rare films
+// "Night Warning 1981 VHS original first release" misses "Night Warning 1982 VHS".
+// When the normal searches leave fewer than THIN_PAGE_LIMIT items, these simpler
+// searches are added and everything goes through the same filter, scoring and limits.
+//
+const THIN_PAGE_LIMIT = 4;
+
+export function buildThinPageQueries(movieTitle: string): string[] {
+  const alternatives = MOVIE_ALTERNATIVE_TITLES[movieTitle.toLowerCase()] ?? [];
+  return [movieTitle, ...alternatives].map(title => `${title} VHS`);
+}
 // ─── Type Detection ────────────────────────────────────────────────────────────
 
 type ItemType =
@@ -675,6 +688,7 @@ export async function getCuratedEbayItems(
     console.error("🚨🚨 EBAY API FETCH FAILED — USING STALE CACHE", err);
     return getStaleCache(movieId);
   }
+  const curate = (results: EbaySearchResponse[]): EbayItemSummary[] => {
   // results = [{ itemSummaries: [A, B] },{ itemSummaries: [C, D] }] with map:[[A, B], [C, D]], with flatmap: [A, B, C, D]
   const merged = results.flatMap(r => r.itemSummaries);
 
@@ -834,8 +848,24 @@ const collectibleBonus = dedupedScored
 const finalWithCollectibles = [...finalWithBonus, ...collectibleBonus];
 
 console.log(`🏆 Final curated: ${final.length} | 💎 Bonus high-value: ${bonusItems.length} | 🎲 Collectibles: ${collectibleBonus.length}`);
+  return finalWithCollectibles;
+  };
 
-  const categorized: EbayItemSummary[] = finalWithCollectibles.map(item => ({
+  let curatedItems = curate(results);
+
+  // Rare film: run the simpler searches too. If they fail, keep what we already have.
+  if (curatedItems.length < THIN_PAGE_LIMIT) {
+    try {
+      const extraResults = await Promise.all(
+        buildThinPageQueries(movieTitle).map(q => getEbayItems(q, accessToken))
+      );
+      curatedItems = curate([...results, ...extraResults]);
+    } catch (err) {
+      console.error("⚠️ Extra eBay search failed, keeping the normal results", err);
+    }
+  }
+
+  const categorized: EbayItemSummary[] = curatedItems.map(item => ({
     ...item,
     category: getDisplayCategory(detectItemType(item.title.toLowerCase())),
   }));

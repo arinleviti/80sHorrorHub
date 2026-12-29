@@ -23,10 +23,10 @@ const bebasNeue = Bebas_Neue({
 export const metadata: Metadata = {
   metadataBase: new URL("https://retrohorrorhub.com"),
   title: "Retro Horror Hub – Horror Movies & Collectibles for Fans",
-  description: "The curated authority on retro horror collecting, updated daily. Handpicked eBay finds, Discogs picks, rare VHS, posters, vinyl — the top of the crop, refreshed continuously.",
+  description: "Collect horror from the 1970s, 80s and early 90s. Live eBay listings for 250+ films, filtered to cut out reprints, sequels and junk: posters, VHS, lobby cards and more.",
   openGraph: {                                          // ← wrap everything here
     title: "Retro Horror Hub – Horror Movies & Collectibles for Fans",
-    description: "The curated authority on retro horror collecting, updated daily. Handpicked eBay finds, Discogs picks, rare VHS, posters, vinyl — the top of the crop, refreshed continuously.",
+    description: "Collect horror from the 1970s, 80s and early 90s. Live eBay listings for 250+ films, filtered to cut out reprints, sequels and junk: posters, VHS, lobby cards and more.",
     url: "https://retrohorrorhub.com",
     siteName: "Retro Horror Hub",                       // ← capital N in siteName
     images: [
