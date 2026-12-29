@@ -22,7 +22,7 @@ const Footer: FC = () => {
               {' · '}
               <Link href="/guides/original-horror-collectibles" className={styles.link}>How to Spot an Original</Link>
               {' · '}
-              <a href="/AboutPage" className={styles.link}>About</a>
+              <Link href="/about" className={styles.link}>About</Link>
               {' · '}
               <a href="/privacy" className={styles.link}>Privacy Policy</a>
             </p>

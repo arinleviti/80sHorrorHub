@@ -1,12 +1,21 @@
+import type { Metadata } from "next";
 import { Container } from "react-bootstrap";
-import CloseTabButton from "../privacy/closeTabButton";
+
+const url = "https://retrohorrorhub.com/about";
+const title = "About Retro Horror Hub";
+const description =
+  "Who is behind Retro Horror Hub, how the films and collectibles are picked, how affiliate links work and how to get in touch.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url },
+};
 
 export default function AboutPage() {
   return (
     <Container style={{ maxWidth: "800px", padding: "40px 20px", lineHeight: "1.7" }}>
-
-     
-
       <h1>About Retro Horror Hub</h1>
 
       <p className="mt-4">
@@ -14,21 +23,21 @@ export default function AboutPage() {
       </p>
 
       <p>
-        This isn`&apos;`t about reviews, ratings, or deciding what to watch next. If you`&apos;`re here,
-        chances are you already know the movie—you`&apos;`ve seen it, you remember it, and you care
+        This isn&apos;t about reviews, ratings, or deciding what to watch next. If you&apos;re here,
+        chances are you already know the movie—you&apos;ve seen it, you remember it, and you care
         about it. The goal is simple: go deeper.
       </p>
 
       <p>
-        This project is still in its early stages, and it`&apos;`s being built and curated by one
+        This project is still in its early stages, and it&apos;s being built and curated by one
         person. New movies are being added every day, so the hub is constantly evolving. What
         you see is a mix of structured data and custom systems designed to surface the most
-        interesting and relevant content around each film—whether that`&apos;`s rare collectibles,
+        interesting and relevant content around each film—whether that&apos;s rare collectibles,
         standout videos, or hard-to-find details.
       </p>
 
       <p>
-        The platform uses algorithms to filter and prioritize quality over noise, but it`&apos;`s not
+        The platform uses algorithms to filter and prioritize quality over noise, but it&apos;s not
         just about pulling data from APIs. The real ambition goes beyond that.
       </p>
 
@@ -39,13 +48,13 @@ export default function AboutPage() {
       </p>
 
       <p>
-        If you create an account, you`&apos;`ll be able to contribute. Submissions are reviewed to
+        If you create an account, you&apos;ll be able to contribute. Submissions are reviewed to
         keep the quality high, with the long-term vision of building something shaped by fans
         who genuinely care.
       </p>
 
       <p>
-        This is a work in progress, and feedback is not just welcome—it`&apos;`s essential.
+        This is a work in progress, and feedback is not just welcome—it&apos;s essential.
       </p>
 
       <h2 className="mt-4">Affiliate Disclosure</h2>
@@ -75,9 +84,6 @@ export default function AboutPage() {
         <br />
         <strong>retrohorrorhub@gmail.com</strong>
       </p>
-
-    
-
     </Container>
   );
 }
