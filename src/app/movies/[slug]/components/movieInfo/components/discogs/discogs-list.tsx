@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DirectImage from "@/app/components/direct-image";
 import Card from "react-bootstrap/Card";
 import ListGroup from "react-bootstrap/ListGroup";
 import Stack from "react-bootstrap/Stack";
@@ -35,7 +35,7 @@ export function DiscogsList({ results }: DiscogsListProps) {
             {/* Thumbnail Logic */}
             {item.thumb && (
               <div className={styles.thumbWrapper}>
-                <Image
+                <DirectImage
                   src={item.thumb}
                   alt={item.title}
                   fill

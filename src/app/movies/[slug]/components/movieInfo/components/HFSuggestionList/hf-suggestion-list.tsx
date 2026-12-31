@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DirectImage from "@/app/components/direct-image";
 import { Card } from "react-bootstrap";
 import { HFSuggestionItem } from "@/app/services/huggingFaceAI";
 import styles from "./hf-suggestion-list.module.css";
@@ -32,7 +32,7 @@ const HFSuggestionsList: React.FC<HFSuggestionsListProps> = ({ suggestions }) =>
             <div key={s.title ?? index} className={styles.hfSuggestionItem}>
               {s.posterUrl ? (
                 <a href={`/movies/${normalizedSlug}`} className={styles.hfSuggestionLink}>
-                  <Image
+                  <DirectImage
                     src={s.posterUrl}
                     alt={s.title}
                     width={60}

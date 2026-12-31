@@ -1,4 +1,5 @@
 
+import Link from 'next/link';
 import { getHomepageMovies } from '@/app/services/homepageMovies';
 import Styles from './page.module.css';
 import MovieCarousel from './home-carousel/carousel';
@@ -35,12 +36,17 @@ export default async function Home() {
   return (
     <div className={Styles.container}>
       <h1 className={Styles.title}>RETRO HORROR HUB</h1>
+      <p className={Styles.intro}>
+        VHS tapes, posters and collectibles from the horror films of the 1970s, 80s and early 90s.
+      </p>
 
       {formatted.length === 0 ? (
         <LoadingBlock height={300} />
       ) : (
         <MovieCarousel moviesArray={formatted} />
       )}
+
+      <Link href="/movies" className={Styles.browse}>Browse all films</Link>
     </div>
   );
 }

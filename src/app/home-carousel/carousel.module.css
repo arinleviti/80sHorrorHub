@@ -20,16 +20,16 @@
 /* SLIDES */
 .carouselWrapper :global(.swiper-slide) {
   width: 140px;
-  opacity: 0.4;
+  filter: brightness(0.4);
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s ease, filter 0.3s ease;
   overflow: visible;
 }
 
 .carouselWrapper :global(.swiper-slide-active) {
-  opacity: 1;
+  filter: none;
   z-index: 50;
 }
 

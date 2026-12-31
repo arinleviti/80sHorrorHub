@@ -1,30 +1,20 @@
 .container {
-  min-height: 100vh;
+  min-height: 80vh;
   position: relative;
   padding-top: 1.5rem;
   overflow-x: hidden;
 }
 
-/* BACKGROUND */
+/* BACKGROUND: drawn in CSS only, so there is no picture to download */
 .container::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
-    url('/static_imgs/vhs_background.png');
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
   z-index: 0;
-
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, black 120px, black calc(100% - 120px), transparent 100%),
-    linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, black 120px, black calc(100% - 120px), transparent 100%),
-    linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 46% at 50% 44%, rgba(230, 28, 111, 0.30), transparent 100%),
+    radial-gradient(ellipse 75% 60% at 50% 48%, rgba(195, 31, 21, 0.24), transparent 100%);
 }
 
 /* EVERYTHING ABOVE BACKGROUND */
@@ -37,11 +27,36 @@
 .title {
   font-family: var(--font-title);
   text-align: center;
-  font-size: 2.5 rem;
+  font-size: 2.5rem;
   font-weight: bold;
   margin: 0.5rem 0 1rem 0;
   color: #ff3b3b;
-  
+}
+
+/* INTRO AND LINK UNDER THE CAROUSEL */
+.intro {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.browse {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 3rem;
+  padding: 0.7rem 1.8rem;
+  border: 1px solid #ff3b3b;
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.browse:hover,
+.browse:focus-visible {
+  background-color: var(--color-primary);
 }
 
 /* CAROUSEL WRAPPER */

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import DirectImage from "@/app/components/direct-image";
 import { TMDBImageConfig } from "@/app/services/tmdb";
 import { ListGroup,  Stack } from "react-bootstrap";
 import style from "./cast-list.module.css";
@@ -42,7 +42,7 @@ export default function CastList({ cast, config }: CastListProps) {
             <div key={`mob-${member.actorName}-${index}`} className={style.castCard}>
               {member.profile_path ? (
                 <div className={style.castImgWrapper}>
-                  <Image
+                  <DirectImage
                     src={member.imagekitProfilePath ?? `${config.secure_base_url}w185${member.profile_path}`}
                     alt={member.actorName}
                     width={50}
@@ -82,7 +82,7 @@ export default function CastList({ cast, config }: CastListProps) {
           >
             {member.profile_path ? (
               <div className={style.castImgWrapper}>
-                <Image
+                <DirectImage
                   src={member.imagekitProfilePath ?? `${config.secure_base_url}w185${member.profile_path}`}
                   alt={member.actorName}
                   width={50}
