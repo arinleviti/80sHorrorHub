@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DirectImage from "@/app/components/direct-image";
 import Link from "next/link";
 import Card from "react-bootstrap/Card";
 import Row from "react-bootstrap/Row";
@@ -74,7 +74,7 @@ const EbayItemsList: React.FC<EbayItemsListProps> = ({ ebayItems, filmName }) =>
                   >
                     {item.image?.imageUrl && (
                       <div className={styles.imageWrapper}>
-                        <Image
+                        <DirectImage
                           src={item.image.imageUrl}
                           alt={item.title}
                           fill

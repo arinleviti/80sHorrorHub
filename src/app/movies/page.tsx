@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import DirectImage from "@/app/components/direct-image";
 import { Container } from "react-bootstrap";
 import { getSiteFilms, SiteFilm } from "@/app/services/siteFilms";
 import styles from "./browse.module.css";
@@ -52,7 +52,7 @@ export default async function BrowsePage() {
                 {/* prefetch off: prefetching a film page would trigger its eBay/Discogs refresh */}
                 <Link href={`/movies/${film.slug}`} prefetch={false} className={styles.card}>
                   {film.poster && (
-                    <Image src={film.poster} alt="" width={150} height={225} className={styles.poster} />
+                    <DirectImage src={film.poster} alt="" width={150} height={225} className={styles.poster} />
                   )}
                   <span className={styles.filmTitle}>{film.title} ({film.year})</span>
                 </Link>

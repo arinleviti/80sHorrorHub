@@ -1,4 +1,4 @@
-import Image from "next/image";
+import DirectImage from "@/app/components/direct-image";
 import { Container, Row, Col } from "react-bootstrap";
 import styles from "./movie-info.module.css";
 import { Movie, TMDBImageConfig, CastMemberInfo, CrewMemberInfo } from "@/app/services/tmdb";
@@ -76,7 +76,7 @@ export default async function MovieInfo({ slug, movie, config, credits }: MovieI
           <Row className="align-items-start">
             {/* POSTER */}
             <Col xs={12} md={5} lg={4} className="text-center mb-4 mb-md-0">
-              <Image
+              <DirectImage
                 src={posterUrl}
                 alt={movie.title}
                 width={600}

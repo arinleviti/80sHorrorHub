@@ -2,7 +2,7 @@
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, EffectCoverflow } from 'swiper/modules';
-import Image from 'next/image';
+import DirectImage from '@/app/components/direct-image';
 import styles from './carousel.module.css';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -63,7 +63,7 @@ export default function MovieCarousel({ moviesArray }: CarouselProps) {
         {slides.map(slide => (
           <SwiperSlide key={slide.id}>
             <a href={`/movies/${slide.slug}`} className={styles.slideLink}>
-              <Image
+              <DirectImage
                 src={
                   slide.imagekitPosterPath ??
                   (slide.posterPath

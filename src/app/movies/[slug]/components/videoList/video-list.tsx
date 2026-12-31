@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Row, Col, Modal, Stack } from "react-bootstrap";
 import ReactPlayer from "react-player"; // NOT "react-player/youtube"
-import Image from "next/image";
+import DirectImage from "@/app/components/direct-image";
 import { YouTubeVideo } from "@/app/services/youtube";
 import styles from "./video-list.module.css";
 
@@ -38,7 +38,7 @@ const showModal = selectedVideo !== null;
       <div className={styles.videoCard} onClick={() => setSelectedVideo(v)} style={{ cursor: "pointer" }}>
         {v.thumbnail ? (
           <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%" }}>
-            <Image
+            <DirectImage
               src={v.thumbnail}
               alt={v.title}
               fill
