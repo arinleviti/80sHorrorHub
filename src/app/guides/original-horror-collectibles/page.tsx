@@ -41,7 +41,18 @@ const POSTER_SIZES: { country: string; formats: [format: string, size: string, n
       ["One-sheet", "27 x 40", "Rare before the 1970s"],
     ],
   },
-  { country: "UK", formats: [["Quad", "30 x 40", "Horizontal, folded until the 1980s"]] },
+  {
+    country: "UK",
+    formats: [
+      ["Quad", "30 x 40", "Horizontal, usually folded until the mid 1980s"],
+      ["Double crown", "20 x 30", "Often on heavy card, sometimes shown on London buses"],
+      ["One-sheet", "27 x 40", "Uncommon, made for UK films shown overseas"],
+      ["Banner", "20 x 40", "Can be slightly under 20 high"],
+      ["3 sheet", "81 x 41", "In two or three sections, older ones are 90 x 40"],
+      ["4 sheet", "40 x 60", "Also called a double quad"],
+      ["6 sheet", "81 x 81", "Usually in four sections"],
+    ],
+  },
   { country: "Japan", formats: [["B2", "20 x 29", "The most common Japanese size"]] },
   {
     country: "France",
@@ -106,6 +117,11 @@ export default function OriginalCollectiblesGuide() {
           </tbody>
         </table>
       </div>
+      <p>
+        The quad is the UK size you’ll see most. Thanks to{" "}
+        <a href="https://filmbutcher-horror-posters.com/" target="_blank" rel="noopener">Filmbutcher</a>, a
+        specialist in original horror posters, for the details on UK formats.
+      </p>
       <p>
         A 24 x 36 poster is almost certainly a shop print. Watch for near misses too: many fake US one-sheets
         are about an inch short.
